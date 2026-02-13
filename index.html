@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veux-tu être ma Valentine ? 💝</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-width: 90%;
+            width: 500px;
+            position: relative;
+            z-index: 2;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 {
+            color: #ff4757;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-yes {
+            background: #ff4757;
+            color: white;
+        }
+
+        .btn-yes:hover {
+            background: #ff6b81;
+            transform: scale(1.1);
+        }
+
+        .btn-no {
+            background: #2f3542;
+            color: white;
+            position: relative;
+        }
+
+        .btn-no:hover {
+            background: #747d8c;
+        }
+
+        .heart {
+            position: fixed;
+            color: #ff4757;
+            font-size: 20px;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall 3s linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .message {
+            font-size: 1.5rem;
+            color: #ff4757;
+            margin-top: 2rem;
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 2rem;
+                width: 90%;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .btn {
+                padding: 12px 30px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="container">
+        <h1>💖 Veux-tu être ma Valentine Fatime  Ibn Oumar? 💖</h1>
+        
+        <div class="buttons">
+            <button class="btn btn-yes" id="yesBtn">OUI ❤️</button>
+            <button class="btn btn-no" id="noBtn">NON 💔</button>
+        </div>
+
+        <div class="message" id="message">
+            🎉 YOUPI ! Je savais que tu dirais oui Hassan Gaga  ! 🎉<br>
+            <span style="font-size: 3rem;">❤️❤️❤️❤️❤️</span>
+        </div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const container = document.getElementById('container');
+        const message = document.getElementById('message');
+
+        // Fonction pour créer des cœurs volants
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        // Créer des cœurs toutes les 300ms
+        setInterval(createHeart, 300);
+
+        // Animation pour le bouton "NON"
+        noBtn.addEventListener('mouseover', function(e) {
+            const containerRect = container.getBoundingClientRect();
+            const btnRect = this.getBoundingClientRect();
+            
+            // Calculer les limites de déplacement dans le conteneur
+            const maxX = containerRect.width - btnRect.width - 20;
+            const maxY = containerRect.height - btnRect.height - 20;
+            
+            // Générer une nouvelle position aléatoire
+            let newX, newY;
+            
+            do {
+                newX = Math.random() * maxX;
+                newY = Math.random() * maxY;
+            } while (
+                // Éviter de superposer le bouton OUI
+                newX < (yesBtn.offsetLeft + yesBtn.offsetWidth + 10) &&
+                newX > (yesBtn.offsetLeft - btnRect.width - 10) &&
+                newY < (yesBtn.offsetTop + yesBtn.offsetHeight + 10) &&
+                newY > (yesBtn.offsetTop - btnRect.height - 10)
+            );
+
+            // Appliquer la nouvelle position
+            this.style.position = 'absolute';
+            this.style.left = newX + 'px';
+            this.style.top = newY + 'px';
+            
+            // Changer le texte du bouton pour embêter
+            const messages = [
+                "Pas par là !",
+                "Essaie encore !",
+                "Non mais non !",
+                "Toujours pas !",
+                "Essaie pas !",
+                "Tu ne peux pas !"
+            ];
+            this.textContent = messages[Math.floor(Math.random() * messages.length)];
+        });
+
+        // Quand on clique sur OUI
+        yesBtn.addEventListener('click', function() {
+            // Cacher les boutons
+            document.querySelector('.buttons').style.display = 'none';
+            // Afficher le message
+            message.style.display = 'block';
+            
+            // Changer le titre
+            document.querySelector('h1').innerHTML = '💖 MERCI D\'AVOIR DIT OUI ! 💖';
+            
+            // Créer une pluie de cœurs
+            for(let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    createHeart();
+                }, i * 100);
+            }
+        });
+
+        // Au cas où quelqu'un arrive à cliquer sur NON
+        noBtn.addEventListener('click', function() {
+            alert("Désolé, ce bouton est cassé ! 😉 Essaie l'autre bouton !");
+            
+            // Réinitialiser la position du bouton
+            this.style.position = 'relative';
+            this.style.left = 'auto';
+            this.style.top = 'auto';
+            this.textContent = 'NON 💔';
+        });
+
+        // Adapter la position quand la fenêtre est redimensionnée
+        window.addEventListener('resize', function() {
+            noBtn.style.position = 'relative';
+            noBtn.style.left = 'auto';
+            noBtn.style.top = 'auto';
+            noBtn.textContent = 'NON 💔';
+        });
+    </script>
+</body>
+</html>
